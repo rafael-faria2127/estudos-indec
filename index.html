@@ -88,7 +88,7 @@ function keep(){S.run=pend()?run:null;save()}
 function arm(){clearInterval(tick);if(run.end)tick=setInterval(()=>{if(Date.now()>=run.end)finish();else{const e=$('tm');if(e)e.textContent=clock()}},1000)}
 function pendCard(){if(!pend())return'';const s=run.mode==='simulado';return `<div class="c pg"><h3>${s?'Simulado':'Treino'} em andamento</h3><p>Questão ${run.i+1} de ${run.items.length}${s?' · o relógio continua correndo':''}</p><button class="btn" data-resume="1">Voltar ${s?'ao simulado':'ao treino'}</button><button class="out" style="margin-top:8px" data-drop="1">Descartar</button></div>`}
 function head(sup,title,sub){$('hd').innerHTML=`<div class="w"><small>${h(sup)}</small><h1>${h(title)}</h1>${sub?`<small>${h(sub)}</small>`:''}</div>`}
-function nav(){const cur={inicio:'inicio',materias:'materias',aula:'materias',treinar:'treinar',quiz:'treinar',result:'desempenho',desempenho:'desempenho',cargo:'cargo',edital:'inicio'}[view];
+function nav(){const cur={inicio:'inicio',materias:'materias',aula:'materias',treinar:'treinar',quiz:'treinar',result:'desempenho',desempenho:'desempenho',cargo:'cargo',edital:'inicio',crono:'inicio'}[view];
 $('nav').innerHTML=[['inicio','Início'],['materias','Matérias'],['treinar','Questões'],['cargo','No cargo'],['desempenho','Desempenho']].map(([v,l])=>`<button data-go="${v}" ${v===cur?'aria-current="page"':''}>${l}</button>`).join('')}
 const bar=(a,b)=>`<div class="bar"><i style="width:${b?Math.round(a/b*100):0}%"></i></div>`;
 
@@ -101,20 +101,92 @@ function seletor(){
  return `<div class="c"><h3>Escolha sua aula</h3><label class="s">Matéria<select id="escA">${AREAS.map(a=>`<option ${a===esc.a?'selected':''}>${a}</option>`).join('')}</select></label>
  <label class="s">Tópico (${l.length})<select id="escT">${ops}</select></label><button class="btn" style="margin-top:10px" data-abrir="1">Abrir esta aula</button></div>`}
 
+/* datas oficiais: Anexo I do edital */
+const EDITAL=[
+['2026-12-29','2027-02-04','Inscrições pela internet, incluindo os pedidos de PcD, condição especial e lactante'],
+['2026-12-29','2026-12-31','Pedido de isenção da taxa de inscrição'],
+['2027-01-12','','Resultado dos pedidos de isenção'],
+['2027-01-13','2027-01-15','Recurso sobre a isenção'],
+['2027-01-22','','Resposta aos recursos sobre a isenção'],
+['2027-02-05','','Último dia para pagar o boleto'],
+['2027-02-16','','Lista de inscritos, vagas PcD e condição especial'],
+['2027-02-17','2027-02-19','Recurso sobre inscrição, vagas PcD, condição especial e correção de dados'],
+['2027-02-26','','Resposta aos recursos sobre as inscrições'],
+['2027-03-02','','Edital de convocação para a prova'],
+['2027-03-07','','Prova objetiva'],
+['2027-03-09','','Gabarito preliminar'],
+['2027-03-10','2027-03-12','Recurso sobre o gabarito e correção de dados para desempate'],
+['2027-03-30','','Respostas aos recursos, gabarito final e resultado preliminar'],
+['2027-03-31','2027-04-02','Recurso sobre o resultado preliminar'],
+['2027-04-08','','Resultado final e homologação do concurso']];
+const quando=e=>e[1]?`${br(e[0])}/${e[0].slice(0,4)} a ${br(e[1])}/${e[1].slice(0,4)}`:`${br(e[0])}/${e[0].slice(0,4)}`;
+/* próxima ação: o que vence ou começa primeiro a partir de hoje */
+function proximas(){const k=dk(new Date());const marco=e=>e[0]>=k?e[0]:e[1];
+ return EDITAL.filter(e=>(e[1]||e[0])>=k).sort((a,b)=>marco(a).localeCompare(marco(b))||(a[1]||a[0]).localeCompare(b[1]||b[0]))}
+function prazoCard(){const k=dk(new Date()),l=proximas().slice(0,2);if(!l.length)return'';
+ return `<div class="c pg"><h3>Próximas datas do edital</h3>${l.map(e=>`<p><b>${quando(e)}</b>${e[0]<=k?' (agora)':''}<br>${e[2]}</p>`).join('')}<button class="out" style="margin-top:8px" data-go="crono">Ver todas as datas</button></div>`}
+function datasHTML(){const k=dk(new Date());
+ return `<h2>Datas oficiais do edital</h2><div class="c">${EDITAL.map(e=>{const fim=e[1]||e[0];return `<p style="padding:8px 0;border-bottom:1px solid var(--line)${fim<k?';color:var(--mut)':''}"><b>${quando(e)}</b> ${fim<k?'· já passou':e[0]<=k?'<span class="done">· agora</span>':''}<br>${e[2]}</p>`}).join('')}<p class="s">Anexo I do edital. São datas previstas e podem mudar: acompanhe em institutoindec.org.br.</p></div>`}
+
+/* cronograma: 28/12/2026 a 07/03/2027 */
+const dk=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const br=k=>k.slice(8)+'/'+k.slice(5,7);
+const SEM=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+const CRONO=(()=>{
+ const fila=[];for(const a of AREAS){const l=T.filter(t=>AREA(t)===a);l.forEach((t,i)=>fila.push([(i+.5)/l.length,t.id]))}
+ fila.sort((a,b)=>a[0]-b[0]);const ids=fila.map(x=>x[1]);
+ const simu=['2027-01-10','2027-01-24','2027-02-07','2027-02-21','2027-02-28','2027-03-01','2027-03-04'];
+ const especial={'2026-12-31':'Folga de fim de ano','2027-01-01':'Folga de fim de ano','2027-03-02':'Refazer todos os erros','2027-03-03':'Revisar Regimento, Lei Orgânica e Estatuto','2027-03-05':'Reler as pegadinhas e ver o que levar para a prova','2027-03-06':'Descansar e dormir cedo','2027-03-07':'PROVA. Boa sorte!'};
+ const out=[];let n=0;
+ for(let d=new Date(2026,11,28);d<=new Date(2027,2,7);d.setDate(d.getDate()+1)){
+  const k=dk(d),w=d.getDay(),x={k,w,ids:[],txt:''};
+  if(especial[k])x.txt=especial[k];
+  else if(simu.includes(k)){x.txt='Simulado completo (2 horas) e correção';x.sim=1}
+  else if(w===0)x.txt='Descanso';
+  else if(w===6){x.txt='Revisão: refazer os erros da semana';x.rev=1}
+  else if(n<ids.length){const q=k<'2027-02-01'?3:2;x.ids=ids.slice(n,n+q);n+=q}
+  else{x.txt='Revisão: refazer os erros e os assuntos mais fracos';x.rev=1}
+  const av=[];for(const e of EDITAL){if(e[0]===k&&k!=='2027-03-07')av.push((e[1]?'Começa: ':'')+e[2]);else if(e[1]===k)av.push('Último dia: '+e[2])}
+  if(av.length)x.av=av.join('<br>');
+  out.push(x)}
+ return out})();
+const feito=x=>!!(S.dias||{})[x.k]||(x.ids.length>0&&x.ids.every(i=>st(i).dom));
+function diaHTML(x,titulo){
+ const ok=feito(x);
+ return `<div class="c${titulo?' pg':''}"><div class="r"><b>${titulo||SEM[x.w]+', '+br(x.k)}</b>${ok?'<span class="done">✓ Feito</span>':''}</div>
+ ${x.av?`<p><b>${x.av}</b></p>`:''}${x.txt?`<p>${x.txt}</p>`:''}
+ ${x.ids.length?`<div class="chips" style="margin-top:8px">${x.ids.map(i=>`<button class="chip" style="white-space:normal;text-align:left" data-aula="${i}">${st(i).dom?'✓ ':''}${AREA(BY[i])}: ${h(BY[i].t)}</button>`).join('')}</div>`:''}
+ ${x.sim?'<button class="out" style="margin-top:8px" data-go="treinar">Ir para o simulado</button>':''}${x.rev?'<button class="out" style="margin-top:8px" data-go="desempenho">Abrir caderno de erros</button>':''}
+ <button class="chip" style="margin-top:8px" data-dia="${x.k}" aria-pressed="${!!(S.dias||{})[x.k]}">${(S.dias||{})[x.k]?'Desmarcar':'Marcar dia como feito'}</button></div>`}
+function hojeCard(){
+ const k=dk(new Date()),x=CRONO.find(c=>c.k>=k);if(!x)return'';
+ return diaHTML(x,x.k===k?'Hoje no cronograma':`Próximo dia: ${SEM[x.w]}, ${br(x.k)}`)+'<button class="out" data-go="crono">Ver cronograma completo</button>'}
+function crono(){
+ crono.fechadas=crono.fechadas||new Set();
+ const k=dk(new Date());
+ head('Edital e plano de estudos','Cronograma completo','Seg a sex: aulas · sábado: revisão · simulados em alguns domingos');
+ const atras=CRONO.filter(x=>x.k<k).flatMap(x=>x.ids).filter(i=>!st(i).dom);
+ let o=datasHTML()+`<h2>Plano de estudos</h2><p class="s">Uma aula conta como aprendida quando você responde todas as questões dela e acerta pelo menos 2 em cada 3. Até 29/01 são 3 aulas por dia; depois, 2.</p>`;
+ if(atras.length)o+=`<div class="c pg"><b>${atras.length} ${atras.length>1?'aulas atrasadas':'aula atrasada'}</b><p>Faça uma a mais por dia até alcançar.</p><button class="out" data-aula="${atras[0]}">Abrir a mais antiga</button></div>`;
+ const semanas=[];for(const x of CRONO){if(!semanas.length||x.w===1)semanas.push([]);semanas[semanas.length-1].push(x)}
+ let atual=semanas.findIndex(l=>l[l.length-1].k>=k);if(atual<0)atual=semanas.length-1;
+ o+=`<button class="out" data-semanas="${semanas.length}">${crono.fechadas.size?'Abrir todas as semanas':'Fechar todas as semanas'}</button>`;
+ semanas.forEach((l,i)=>{const t=l.flatMap(x=>x.ids),ok=t.filter(id=>st(id).dom).length;
+  o+=`<details class="c" data-s="${i}" ${crono.fechadas.has(i)?'':'open'}><summary>Semana ${i+1} · ${br(l[0].k)} a ${br(l[l.length-1].k)}${t.length?` · ${ok}/${t.length} aulas`:''}</summary><div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">${l.map(x=>diaHTML(x)).join('')}</div></details>`});
+ return o}
+
 function inicio(){
  const now=new Date(), d=Math.ceil((new Date(2027,2,7)-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);
  head('Câmara de Jacutinga · Auxiliar de Secretaria',d>0?`Faltam ${d} dias`:d===0?'A prova é hoje':'Prova realizada','Prova: 07/03/2027 · 40 questões · 2 horas · banca INDEC');
  const next=S.last&&!st(S.last).dom?BY[S.last]:T.find(t=>!st(t.id).dom);
  let o=pendCard();
- if(now<new Date(2027,0,1)) o+=`<div class="c pg"><b>Atenção ao prazo:</b> isenção da taxa só de 29 a 31/12/2026. Inscrições de 29/12/2026 a 04/02/2027.</div>`;
- else if(now<new Date(2027,1,6)) o+=`<div class="c pg"><b>Inscrições até 04/02/2027</b>; boleto até 05/02.</div>`;
+ o+=prazoCard();
  if(next) o+=`<div class="c"><div class="s">${S.last?'Continue de onde parou':'Comece por aqui'}</div><h3>${AREA(next)} · ${h(next.t)}</h3><button class="btn" data-aula="${next.id}">Abrir aula</button></div>`;
+ o+=hojeCard();
  o+=seletor();
  for(const a of AREAS){const l=T.filter(t=>AREA(t)===a),k=l.filter(t=>st(t.id).dom).length;
   o+=`<button class="c link" data-area="${a}"><div class="r"><b>${a} · ${a==='Específicos'?20:10} questões na prova</b><span class="s">${k} de ${l.length}</span></div>${bar(k,l.length)}</button>`}
- const bad=Object.values(S.q).filter(v=>v===0).length;
- o+=`<div class="c job"><b>Plano de hoje</b><p>1 aula nova + as questões dela${bad?` + refazer ${bad} ${bad>1?'erros':'erro'}`:''}. No sábado ou domingo, um simulado.</p></div>
- <button class="btn" data-go="treinar">Treinar questões</button><button class="out" data-go="edital">Conferir o edital item por item</button>`;
+ o+=`<button class="btn" data-go="treinar">Treinar questões</button><button class="out" data-go="edital">Conferir o edital item por item</button>`;
  if(window.PWA)o+=ask?'<button class="out" data-install="1">Instalar o app no celular</button>':'<p class="s">Para instalar: no menu ⋮ do navegador, toque em "Adicionar à tela inicial".</p>';
  return o}
 
@@ -250,7 +322,7 @@ function edital(){
  +`<div class="c pg"><h3>Antes da prova</h3><p>Só cai a legislação em vigor até 04/02/2027 (item 9.11 do edital). Confira no site da Câmara se algo mudou. A cópia do Estatuto usada aqui pula do art. 114 para o 123: peça a versão completa.</p></div>`}
 
 function render(){
- const v={inicio,materias,aula,treinar,quiz,result,desempenho,cargo,edital}[view];
+ const v={inicio,materias,aula,treinar,quiz,result,desempenho,cargo,edital,crono}[view];
  $('app').innerHTML=v();nav()}
 
 document.addEventListener('input',e=>{if(e.target.id!=='busca')return;const q=norm(e.target.value.trim());
@@ -258,17 +330,20 @@ document.addEventListener('input',e=>{if(e.target.id!=='busca')return;const q=no
  document.querySelectorAll('.grp').forEach(g=>g.style.display=q?'none':'')});
 function loadCode(txt){try{const s=JSON.parse(txt);if(!s||typeof s.q!=='object')throw 0;
  const q={};for(const [k,v] of Object.entries(s.q)){const [t,i]=k.split('#');if(Object.hasOwn(BY,t)&&BY[t].q[i])q[k]=v?1:0}
- clearInterval(tick);run=null;S={q,lido:{},last:Object.hasOwn(BY,s.last)?s.last:null,hist:Array.isArray(s.hist)?s.hist.slice(0,20):[],run:null};save();render();$('bkm').textContent='Progresso carregado.'}catch(err){$('bkm').textContent='Esse código não é válido.'}}
+ clearInterval(tick);run=null;S={q,lido:{},last:Object.hasOwn(BY,s.last)?s.last:null,hist:Array.isArray(s.hist)?s.hist.slice(0,20):[],dias:Object.fromEntries(Object.keys(s.dias||{}).filter(k=>CRONO.some(c=>c.k===k)).map(k=>[k,1])),run:null};save();render();$('bkm').textContent='Progresso carregado.'}catch(err){$('bkm').textContent='Esse código não é válido.'}}
 document.addEventListener('change',e=>{if(e.target.id==='escA'){esc={a:e.target.value,t:''};render();$('escA').focus();return}if(e.target.id==='escT'){esc.t=e.target.value;return}
  if(e.target.id==='arq'&&e.target.files[0])e.target.files[0].text().then(loadCode)});
 let ask=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;if(view==='inicio')render()});
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');
  const sm=e.target.closest('summary');
+ if(sm&&sm.parentNode.dataset.s!==undefined){const i=+sm.parentNode.dataset.s;sm.parentNode.open?crono.fechadas.add(i):crono.fechadas.delete(i);return}
  if(sm&&sm.parentNode.dataset.d){cfg.open=sm.parentNode.open?null:sm.parentNode.dataset.d;return}
  if(!b)return;const d=b.dataset;
  if(d.go)go(d.go);
  else if(d.area){area=d.area;go('materias')}
+ else if(d.dia){S.dias=S.dias||{};if(S.dias[d.dia])delete S.dias[d.dia];else S.dias[d.dia]=1;save();render()}
+ else if(d.semanas){crono.fechadas=crono.fechadas.size?new Set():new Set([...Array(+d.semanas).keys()]);render()}
  else if(d.abrir)go('aula',$('escT').value);
  else if(d.aula)go('aula',d.aula);
  else if(d.test)start(shuf(BY[d.test].q.map((_,i)=>[d.test,i])),'treino');
@@ -293,7 +368,7 @@ document.addEventListener('click',e=>{
  else if(d.install){if(ask){ask.prompt();ask=null;render()}}
  else if(d.resume){if(run.end&&Date.now()>=run.end)finish();else go('quiz')}
  else if(d.drop){clearInterval(tick);run=null;S.run=null;save();render()}
- else if(d.reset){if(arg==='reset'){clearInterval(tick);run=null;S={q:{},lido:{},last:null,hist:[],run:null};save();go('desempenho')}else{arg='reset';render()}}
+ else if(d.reset){if(arg==='reset'){clearInterval(tick);run=null;S={q:{},lido:{},last:null,hist:[],run:null,dias:{}};save();go('desempenho')}else{arg='reset';render()}}
 });
 /* retoma treino ou simulado se o celular recarregar a página */
 try{const r=S.run;if(r&&r.items.every(x=>BY[x.t]&&BY[x.t].q[x.i])){run=r;if(run.end&&Date.now()>=run.end){finish()}else arm()}}catch(e){run=null}
