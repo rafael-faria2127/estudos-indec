@@ -88,7 +88,7 @@ function keep(){S.run=pend()?run:null;save()}
 function arm(){clearInterval(tick);if(run.end)tick=setInterval(()=>{if(Date.now()>=run.end)finish();else{const e=$('tm');if(e)e.textContent=clock()}},1000)}
 function pendCard(){if(!pend())return'';const s=run.mode==='simulado';return `<div class="c pg"><h3>${s?'Simulado':'Treino'} em andamento</h3><p>Questão ${run.i+1} de ${run.items.length}${s?' · o relógio continua correndo':''}</p><button class="btn" data-resume="1">Voltar ${s?'ao simulado':'ao treino'}</button><button class="out" style="margin-top:8px" data-drop="1">Descartar</button></div>`}
 function head(sup,title,sub){$('hd').innerHTML=`<div class="w"><small>${h(sup)}</small><h1>${h(title)}</h1>${sub?`<small>${h(sub)}</small>`:''}</div>`}
-function nav(){const cur={inicio:'inicio',materias:'materias',aula:'materias',treinar:'treinar',quiz:'treinar',result:'desempenho',desempenho:'desempenho',cargo:'cargo',edital:'inicio',crono:'inicio'}[view];
+function nav(){const cur={inicio:'inicio',materias:'materias',aula:'materias',treinar:'treinar',quiz:'treinar',result:'desempenho',desempenho:'desempenho',cargo:'cargo',edital:'inicio',crono:'inicio',datas:'inicio'}[view];
 $('nav').innerHTML=[['inicio','Início'],['materias','Matérias'],['treinar','Questões'],['cargo','No cargo'],['desempenho','Desempenho']].map(([v,l])=>`<button data-go="${v}" ${v===cur?'aria-current="page"':''}>${l}</button>`).join('')}
 const bar=(a,b)=>`<div class="bar"><i style="width:${b?Math.round(a/b*100):0}%"></i></div>`;
 
@@ -124,7 +124,7 @@ const quando=e=>e[1]?`${br(e[0])}/${e[0].slice(0,4)} a ${br(e[1])}/${e[1].slice(
 function proximas(){const k=dk(new Date());const marco=e=>e[0]>=k?e[0]:e[1];
  return EDITAL.filter(e=>(e[1]||e[0])>=k).sort((a,b)=>marco(a).localeCompare(marco(b))||(a[1]||a[0]).localeCompare(b[1]||b[0]))}
 function prazoCard(){const k=dk(new Date()),l=proximas().slice(0,2);if(!l.length)return'';
- return `<div class="c pg"><h3>Próximas datas do edital</h3>${l.map(e=>`<p><b>${quando(e)}</b>${e[0]<=k?' (agora)':''}<br>${e[2]}</p>`).join('')}<button class="out" style="margin-top:8px" data-go="crono">Ver todas as datas</button></div>`}
+ return `<div class="c pg"><h3>Próximas datas do edital</h3>${l.map(e=>`<p><b>${quando(e)}</b>${e[0]<=k?' (agora)':''}<br>${e[2]}</p>`).join('')}<button class="out" style="margin-top:8px" data-go="datas">Datas completas do edital</button></div>`}
 function datasHTML(){const k=dk(new Date());
  return `<h2>Datas oficiais do edital</h2><div class="c">${EDITAL.map(e=>{const fim=e[1]||e[0];return `<p style="padding:8px 0;border-bottom:1px solid var(--line)${fim<k?';color:var(--mut)':''}"><b>${quando(e)}</b> ${fim<k?'· já passou':e[0]<=k?'<span class="done">· agora</span>':''}<br>${e[2]}</p>`}).join('')}<p class="s">Anexo I do edital. São datas previstas e podem mudar: acompanhe em institutoindec.org.br.</p></div>`}
 
@@ -161,12 +161,60 @@ function diaHTML(x,titulo){
 function hojeCard(){
  const k=dk(new Date()),x=CRONO.find(c=>c.k>=k);if(!x)return'';
  return diaHTML(x,x.k===k?'Hoje no cronograma':`Próximo dia: ${SEM[x.w]}, ${br(x.k)}`)+'<button class="out" data-go="crono">Ver cronograma completo</button>'}
+const REGRAS=[
+['Inscrição','O formulário fecha às 23h59 de 04/02/2027 (horário de Brasília). O período pode ser prorrogado pela organização.'],
+['Pagamento','Boleto até 05/02/2027, respeitando o horário do banco. O PIX é confirmado após 48 horas.'],
+['Sem internet','A Câmara oferece computador para inscrição e pedido de isenção, em local e horário a divulgar.'],
+['PcD e condição especial','Documentos enviados até as 23h59 do último dia de inscrição.'],
+['Recursos','Prazo de 3 dias úteis, das 00h00 do primeiro dia às 23h59 do último. O resultado do recurso da isenção sai a partir das 17h.'],
+['Local e horário da prova','Ainda não definidos no edital. Saem no Edital de Convocação, previsto para 02/03/2027.'],
+['A prova','40 questões em 2 horas.'],
+['Legislação cobrada','A que estiver em vigor até 04/02/2027 (item 9.11).'],
+['Sem documento original','Se perder ou for roubado, há regras próprias: boletim de ocorrência de no máximo 15 dias antes da prova e, até 7 dias depois, envio de cópia autenticada à INDEC.'],
+['Validade do concurso','2 anos a partir da homologação, prorrogáveis uma vez por igual período.'],
+['Contato da INDEC','(16) 3235-7701, segunda a sexta, das 9h às 17h, ou contato@institutoindec.org.br']];
+/* lembretes: 2 dias antes e no dia de cada data (nos períodos, no início e no último dia) */
+function lembretes(){
+ const m={}, add=(k,t)=>(m[k]=m[k]||[]).push(t);
+ const antes=k=>{const d=new Date(+k.slice(0,4),+k.slice(5,7)-1,+k.slice(8)-2);return dk(d)};
+ for(const [ini,fim,nome] of EDITAL){
+  add(antes(ini),`Faltam 2 dias (${br(ini)}): ${fim?'começa: ':''}${nome}`);add(ini,`Hoje: ${fim?'começa: ':''}${nome}`);
+  if(fim){add(antes(fim),`Faltam 2 dias para o último dia (${br(fim)}): ${nome}`);add(fim,`Hoje é o último dia: ${nome}`)}}
+ return Object.keys(m).sort().map(k=>[k,m[k]])}
+function agenda(){
+ const esc=t=>t.replace(/\\/g,'\\\\').replace(/([,;])/g,'\\$1').replace(/\n/g,'\\n');
+ const enc=new TextEncoder(), dobra=l=>{let o='',n=0;for(const c of l){const b=enc.encode(c).length;if(n+b>73){o+='\r\n ';n=1}o+=c;n+=b}return o};
+ const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//estudos-jacutinga//PT','CALSCALE:GREGORIAN'];
+ for(const [k,l] of lembretes())l.forEach((t,i)=>{const d=k.replace(/-/g,'');
+  L.push('BEGIN:VEVENT',`UID:${d}-${i}@estudos-jacutinga`,'DTSTAMP:20261224T000000Z',`DTSTART:${d}T090000`,`DTEND:${d}T091500`,`SUMMARY:${esc('Concurso Jacutinga. '+t)}`,
+  'BEGIN:VALARM','ACTION:DISPLAY',`DESCRIPTION:${esc(t)}`,'TRIGGER:PT0M','END:VALARM','END:VEVENT')});
+ L.push('END:VCALENDAR');return L.map(dobra).join('\r\n')+'\r\n'}
+const podeAvisar=()=>window.PWA&&'Notification' in window&&'serviceWorker' in navigator;
+async function ligarAvisos(){
+ try{if(!podeAvisar()||Notification.permission!=='granted')return;
+  const r=await navigator.serviceWorker.ready, c=await caches.open('jacutinga-lembretes');
+  await c.put('lista',new Response(JSON.stringify(lembretes())));
+  r.active.postMessage('avisar');
+  if(r.periodicSync)await r.periodicSync.register('lembretes',{minInterval:432e5}).catch(()=>{})}catch(e){}}
+function avisosCard(){
+ if(!window.PWA)return '<div class="c"><h3>Lembretes</h3><p>Disponíveis no app instalado pelo seu endereço do GitHub.</p></div>';
+ const p=podeAvisar()?Notification.permission:'sem';
+ return `<div class="c pg"><h3>Lembretes: 2 dias antes e no dia</h3>
+ <p><b>1. Agenda do celular (o mais garantido).</b> Baixe o arquivo e adicione à sua agenda. Os avisos tocam mesmo com o app fechado.</p>
+ <button class="btn" data-agenda="1">Baixar arquivo da agenda</button>
+ <p style="margin-top:12px"><b>2. Notificações do app.</b> Aparecem quando você abre o app no dia do aviso. Com ele fechado, o Android pode ou não entregar.</p>
+ ${p==='granted'?'<p class="done">✓ Notificações ativadas</p>':p==='default'?'<button class="out" data-avisar="1">Ativar notificações</button>':p==='denied'?'<p class="s">Bloqueadas. Libere nas configurações de notificação do navegador.</p>':'<p class="s">Este navegador não oferece notificações.</p>'}</div>`}
+
+function datas(){
+ head('Edital 001/2026, Anexo I','Datas completas do edital','Da inscrição à homologação');
+ return avisosCard()+datasHTML()+`<h2>Horários, prazos e regras</h2>`+REGRAS.map(([t,x])=>`<div class="c"><h3>${t}</h3><p>${x}</p></div>`).join('')+'<button class="out" data-go="crono">Ver o plano de estudos</button>'}
+
 function crono(){
  crono.fechadas=crono.fechadas||new Set();
  const k=dk(new Date());
- head('Edital e plano de estudos','Cronograma completo','Seg a sex: aulas · sábado: revisão · simulados em alguns domingos');
+ head('Plano de estudos','Cronograma completo','Seg a sex: aulas · sábado: revisão · simulados em alguns domingos');
  const atras=CRONO.filter(x=>x.k<k).flatMap(x=>x.ids).filter(i=>!st(i).dom);
- let o=datasHTML()+`<h2>Plano de estudos</h2><p class="s">Uma aula conta como aprendida quando você responde todas as questões dela e acerta pelo menos 2 em cada 3. Até 29/01 são 3 aulas por dia; depois, 2.</p>`;
+ let o=`<button class="out" data-go="datas">Ver datas completas do edital</button><h2>Plano de estudos</h2><p class="s">Uma aula conta como aprendida quando você responde todas as questões dela e acerta pelo menos 2 em cada 3. Até 29/01 são 3 aulas por dia; depois, 2.</p>`;
  if(atras.length)o+=`<div class="c pg"><b>${atras.length} ${atras.length>1?'aulas atrasadas':'aula atrasada'}</b><p>Faça uma a mais por dia até alcançar.</p><button class="out" data-aula="${atras[0]}">Abrir a mais antiga</button></div>`;
  const semanas=[];for(const x of CRONO){if(!semanas.length||x.w===1)semanas.push([]);semanas[semanas.length-1].push(x)}
  let atual=semanas.findIndex(l=>l[l.length-1].k>=k);if(atual<0)atual=semanas.length-1;
@@ -181,8 +229,10 @@ function inicio(){
  const next=S.last&&!st(S.last).dom?BY[S.last]:T.find(t=>!st(t.id).dom);
  let o=pendCard();
  o+=prazoCard();
+ if(podeAvisar()&&Notification.permission==='default') o+='<button class="out" data-go="datas">🔔 Ativar lembretes das datas</button>';
  if(next) o+=`<div class="c"><div class="s">${S.last?'Continue de onde parou':'Comece por aqui'}</div><h3>${AREA(next)} · ${h(next.t)}</h3><button class="btn" data-aula="${next.id}">Abrir aula</button></div>`;
  o+=hojeCard();
+ if(!proximas().length)o+='<button class="btn" data-go="datas">Datas completas do edital</button>';
  o+=seletor();
  for(const a of AREAS){const l=T.filter(t=>AREA(t)===a),k=l.filter(t=>st(t.id).dom).length;
   o+=`<button class="c link" data-area="${a}"><div class="r"><b>${a} · ${a==='Específicos'?20:10} questões na prova</b><span class="s">${k} de ${l.length}</span></div>${bar(k,l.length)}</button>`}
@@ -322,7 +372,7 @@ function edital(){
  +`<div class="c pg"><h3>Antes da prova</h3><p>Só cai a legislação em vigor até 04/02/2027 (item 9.11 do edital). Confira no site da Câmara se algo mudou. A cópia do Estatuto usada aqui pula do art. 114 para o 123: peça a versão completa.</p></div>`}
 
 function render(){
- const v={inicio,materias,aula,treinar,quiz,result,desempenho,cargo,edital,crono}[view];
+ const v={inicio,materias,aula,treinar,quiz,result,desempenho,cargo,edital,crono,datas}[view];
  $('app').innerHTML=v();nav()}
 
 document.addEventListener('input',e=>{if(e.target.id!=='busca')return;const q=norm(e.target.value.trim());
@@ -344,6 +394,8 @@ document.addEventListener('click',e=>{
  else if(d.area){area=d.area;go('materias')}
  else if(d.dia){S.dias=S.dias||{};if(S.dias[d.dia])delete S.dias[d.dia];else S.dias[d.dia]=1;save();render()}
  else if(d.semanas){crono.fechadas=crono.fechadas.size?new Set():new Set([...Array(+d.semanas).keys()]);render()}
+ else if(d.avisar){Notification.requestPermission().then(()=>{render();ligarAvisos()})}
+ else if(d.agenda){const u=URL.createObjectURL(new Blob([agenda()],{type:'text/calendar'})),l=document.createElement('a');l.href=u;l.download='datas-concurso-jacutinga.ics';l.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
  else if(d.abrir)go('aula',$('escT').value);
  else if(d.aula)go('aula',d.aula);
  else if(d.test)start(shuf(BY[d.test].q.map((_,i)=>[d.test,i])),'treino');
@@ -374,6 +426,8 @@ document.addEventListener('click',e=>{
 try{const r=S.run;if(r&&r.items.every(x=>BY[x.t]&&BY[x.t].q[x.i])){run=r;if(run.end&&Date.now()>=run.end){finish()}else arm()}}catch(e){run=null}
 try{history.replaceState({v:view,a:arg},'')}catch(e){}
 render();
+addEventListener('load',ligarAvisos);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)ligarAvisos()});
 </script>
 </body>
 </html>

@@ -1,0 +1,595 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//estudos-jacutinga//PT
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:20261227-0@estudos-jacutinga
+DTSTAMP:20261224T000000Z
+DTSTART:20261227T090000
+DTEND:20261227T091500
+SUMMARY:Concurso Jacutinga. Faltam 2 dias (29/12): começa: Inscrições 
+ pela internet\, incluindo os pedidos de PcD\, condição especial e lact
+ ante
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltam 2 dias (29/12): começa: Inscrições pela internet\, 
+ incluindo os pedidos de PcD\, condição especial e lactante
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261227-1@estudos-jacutinga
+DTSTAMP:20261224T000000Z
+DTSTART:20261227T090000
+DTEND:20261227T091500
+SUMMARY:Concurso Jacutinga. Faltam 2 dias (29/12): começa: Pedido de ise
+ nção da taxa de inscrição
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltam 2 dias (29/12): começa: Pedido de isenção da taxa d
+ e inscrição
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261229-0@estudos-jacutinga
+DTSTAMP:20261224T000000Z
+DTSTART:20261229T090000
+DTEND:20261229T091500
+SUMMARY:Concurso Jacutinga. Hoje: começa: Inscrições pela internet\, i
+ ncluindo os pedidos de PcD\, condição especial e lactante
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoje: começa: Inscrições pela internet\, incluindo os pedi
+ dos de PcD\, condição especial e lactante
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261229-1@estudos-jacutinga
+DTSTAMP:20261224T000000Z
+DTSTART:20261229T090000
+DTEND:20261229T091500
+SUMMARY:Concurso Jacutinga. Hoje: começa: Pedido de isenção da taxa de
+  inscrição
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoje: começa: Pedido de isenção da taxa de inscrição
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261229-2@estudos-jacutinga
+DTSTAMP:20261224T000000Z
+DTSTART:20261229T090000
+DTEND:20261229T091500
+SUMMARY:Concurso Jacutinga. Faltam 2 dias para o último dia (31/12): Ped
+ ido de isenção da taxa de inscrição
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltam 2 dias para o último dia (31/12): Pedido de isenção
+  da taxa de inscrição
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261231-0@estudos-jacutinga
+DTSTAMP:20261224T000000Z
+DTSTART:20261231T090000
+DTEND:20261231T091500
+SUMMARY:Concurso Jacutinga. Hoje é o último dia: Pedido de isenção da
+  taxa de inscrição
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoje é o último dia: Pedido de isenção da taxa de inscri
+ ção
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270110-0@estudos-jacutinga
+DTSTAMP:20261224T000000Z
+DTSTART:20270110T090000
+DTEND:20270110T091500
+SUMMARY:Concurso Jacutinga. Faltam 2 dias (12/01): Resultado dos pedidos 
+ de isenção
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltam 2 dias (12/01): Resultado dos pedidos de isenção
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270111-0@estudos-jacutinga
+DTSTAMP:20261224T000000Z
+DTSTART:20270111T090000
+DTEND:20270111T091500
+SUMMARY:Concurso Jacutinga. Faltam 2 dias (13/01): começa: Recurso sobre
+  a isenção
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltam 2 dias (13/01): começa: Recurso sobre a isenção
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270112-0@estudos-jacutinga
+DTSTAMP:20261224T000000Z
+DTSTART:20270112T090000
+DTEND:20270112T091500
+SUMMARY:Concurso Jacutinga. Hoje: Resultado dos pedidos de isenção
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoje: Resultado dos pedidos de isenção
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270113-0@estudos-jacutinga
+DTSTAMP:20261224T000000Z
+DTSTART:20270113T090000
+DTEND:20270113T091500
+SUMMARY:Concurso Jacutinga. Hoje: começa: Recurso sobre a isenção
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoje: começa: Recurso sobre a isenção
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270113-1@estudos-jacutinga
+DTSTAMP:20261224T000000Z
+DTSTART:20270113T090000
+DTEND:20270113T091500
+SUMMARY:Concurso Jacutinga. Faltam 2 dias para o último dia (15/01): Rec
+ urso sobre a isenção
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltam 2 dias para o último dia (15/01): Recurso sobre a ise
+ nção
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270115-0@estudos-jacutinga
+DTSTAMP:20261224T000000Z
+DTSTART:20270115T090000
+DTEND:20270115T091500
+SUMMARY:Concurso Jacutinga. Hoje é o último dia: Recurso sobre a isenç
+ ão
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoje é o último dia: Recurso sobre a isenção
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270120-0@estudos-jacutinga
+DTSTAMP:20261224T000000Z
+DTSTART:20270120T090000
+DTEND:20270120T091500
+SUMMARY:Concurso Jacutinga. Faltam 2 dias (22/01): Resposta aos recursos 
+ sobre a isenção
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltam 2 dias (22/01): Resposta aos recursos sobre a isençã
+ o
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270122-0@estudos-jacutinga
+DTSTAMP:20261224T000000Z
+DTSTART:20270122T090000
+DTEND:20270122T091500
+SUMMARY:Concurso Jacutinga. Hoje: Resposta aos recursos sobre a isenção
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoje: Resposta aos recursos sobre a isenção
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270202-0@estudos-jacutinga
+DTSTAMP:20261224T000000Z
+DTSTART:20270202T090000
+DTEND:20270202T091500
+SUMMARY:Concurso Jacutinga. Faltam 2 dias para o último dia (04/02): Ins
+ crições pela internet\, incluindo os pedidos de PcD\, condição espec
+ ial e lactante
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltam 2 dias para o último dia (04/02): Inscrições pela i
+ nternet\, incluindo os pedidos de PcD\, condição especial e lactante
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270203-0@estudos-jacutinga
+DTSTAMP:20261224T000000Z
+DTSTART:20270203T090000
+DTEND:20270203T091500
+SUMMARY:Concurso Jacutinga. Faltam 2 dias (05/02): Último dia para pagar
+  o boleto
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltam 2 dias (05/02): Último dia para pagar o boleto
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270204-0@estudos-jacutinga
+DTSTAMP:20261224T000000Z
+DTSTART:20270204T090000
+DTEND:20270204T091500
+SUMMARY:Concurso Jacutinga. Hoje é o último dia: Inscrições pela inte
+ rnet\, incluindo os pedidos de PcD\, condição especial e lactante
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoje é o último dia: Inscrições pela internet\, incluindo
+  os pedidos de PcD\, condição especial e lactante
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270205-0@estudos-jacutinga
+DTSTAMP:20261224T000000Z
+DTSTART:20270205T090000
+DTEND:20270205T091500
+SUMMARY:Concurso Jacutinga. Hoje: Último dia para pagar o boleto
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoje: Último dia para pagar o boleto
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270214-0@estudos-jacutinga
+DTSTAMP:20261224T000000Z
+DTSTART:20270214T090000
+DTEND:20270214T091500
+SUMMARY:Concurso Jacutinga. Faltam 2 dias (16/02): Lista de inscritos\, v
+ agas PcD e condição especial
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltam 2 dias (16/02): Lista de inscritos\, vagas PcD e condi
+ ção especial
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270215-0@estudos-jacutinga
+DTSTAMP:20261224T000000Z
+DTSTART:20270215T090000
+DTEND:20270215T091500
+SUMMARY:Concurso Jacutinga. Faltam 2 dias (17/02): começa: Recurso sobre
+  inscrição\, vagas PcD\, condição especial e correção de dados
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltam 2 dias (17/02): começa: Recurso sobre inscrição\, v
+ agas PcD\, condição especial e correção de dados
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270216-0@estudos-jacutinga
+DTSTAMP:20261224T000000Z
+DTSTART:20270216T090000
+DTEND:20270216T091500
+SUMMARY:Concurso Jacutinga. Hoje: Lista de inscritos\, vagas PcD e condi
+ ção especial
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoje: Lista de inscritos\, vagas PcD e condição especial
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270217-0@estudos-jacutinga
+DTSTAMP:20261224T000000Z
+DTSTART:20270217T090000
+DTEND:20270217T091500
+SUMMARY:Concurso Jacutinga. Hoje: começa: Recurso sobre inscrição\, va
+ gas PcD\, condição especial e correção de dados
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoje: começa: Recurso sobre inscrição\, vagas PcD\, condi
+ ção especial e correção de dados
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270217-1@estudos-jacutinga
+DTSTAMP:20261224T000000Z
+DTSTART:20270217T090000
+DTEND:20270217T091500
+SUMMARY:Concurso Jacutinga. Faltam 2 dias para o último dia (19/02): Rec
+ urso sobre inscrição\, vagas PcD\, condição especial e correção de
+  dados
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltam 2 dias para o último dia (19/02): Recurso sobre inscr
+ ição\, vagas PcD\, condição especial e correção de dados
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270219-0@estudos-jacutinga
+DTSTAMP:20261224T000000Z
+DTSTART:20270219T090000
+DTEND:20270219T091500
+SUMMARY:Concurso Jacutinga. Hoje é o último dia: Recurso sobre inscriç
+ ão\, vagas PcD\, condição especial e correção de dados
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoje é o último dia: Recurso sobre inscrição\, vagas PcD\
+ , condição especial e correção de dados
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270224-0@estudos-jacutinga
+DTSTAMP:20261224T000000Z
+DTSTART:20270224T090000
+DTEND:20270224T091500
+SUMMARY:Concurso Jacutinga. Faltam 2 dias (26/02): Resposta aos recursos 
+ sobre as inscrições
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltam 2 dias (26/02): Resposta aos recursos sobre as inscri
+ ções
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270226-0@estudos-jacutinga
+DTSTAMP:20261224T000000Z
+DTSTART:20270226T090000
+DTEND:20270226T091500
+SUMMARY:Concurso Jacutinga. Hoje: Resposta aos recursos sobre as inscriç
+ ões
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoje: Resposta aos recursos sobre as inscrições
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270228-0@estudos-jacutinga
+DTSTAMP:20261224T000000Z
+DTSTART:20270228T090000
+DTEND:20270228T091500
+SUMMARY:Concurso Jacutinga. Faltam 2 dias (02/03): Edital de convocação
+  para a prova
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltam 2 dias (02/03): Edital de convocação para a prova
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270302-0@estudos-jacutinga
+DTSTAMP:20261224T000000Z
+DTSTART:20270302T090000
+DTEND:20270302T091500
+SUMMARY:Concurso Jacutinga. Hoje: Edital de convocação para a prova
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoje: Edital de convocação para a prova
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270305-0@estudos-jacutinga
+DTSTAMP:20261224T000000Z
+DTSTART:20270305T090000
+DTEND:20270305T091500
+SUMMARY:Concurso Jacutinga. Faltam 2 dias (07/03): Prova objetiva
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltam 2 dias (07/03): Prova objetiva
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270307-0@estudos-jacutinga
+DTSTAMP:20261224T000000Z
+DTSTART:20270307T090000
+DTEND:20270307T091500
+SUMMARY:Concurso Jacutinga. Hoje: Prova objetiva
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoje: Prova objetiva
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270307-1@estudos-jacutinga
+DTSTAMP:20261224T000000Z
+DTSTART:20270307T090000
+DTEND:20270307T091500
+SUMMARY:Concurso Jacutinga. Faltam 2 dias (09/03): Gabarito preliminar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltam 2 dias (09/03): Gabarito preliminar
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270308-0@estudos-jacutinga
+DTSTAMP:20261224T000000Z
+DTSTART:20270308T090000
+DTEND:20270308T091500
+SUMMARY:Concurso Jacutinga. Faltam 2 dias (10/03): começa: Recurso sobre
+  o gabarito e correção de dados para desempate
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltam 2 dias (10/03): começa: Recurso sobre o gabarito e co
+ rreção de dados para desempate
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270309-0@estudos-jacutinga
+DTSTAMP:20261224T000000Z
+DTSTART:20270309T090000
+DTEND:20270309T091500
+SUMMARY:Concurso Jacutinga. Hoje: Gabarito preliminar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoje: Gabarito preliminar
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270310-0@estudos-jacutinga
+DTSTAMP:20261224T000000Z
+DTSTART:20270310T090000
+DTEND:20270310T091500
+SUMMARY:Concurso Jacutinga. Hoje: começa: Recurso sobre o gabarito e cor
+ reção de dados para desempate
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoje: começa: Recurso sobre o gabarito e correção de dados
+  para desempate
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270310-1@estudos-jacutinga
+DTSTAMP:20261224T000000Z
+DTSTART:20270310T090000
+DTEND:20270310T091500
+SUMMARY:Concurso Jacutinga. Faltam 2 dias para o último dia (12/03): Rec
+ urso sobre o gabarito e correção de dados para desempate
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltam 2 dias para o último dia (12/03): Recurso sobre o gab
+ arito e correção de dados para desempate
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270312-0@estudos-jacutinga
+DTSTAMP:20261224T000000Z
+DTSTART:20270312T090000
+DTEND:20270312T091500
+SUMMARY:Concurso Jacutinga. Hoje é o último dia: Recurso sobre o gabari
+ to e correção de dados para desempate
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoje é o último dia: Recurso sobre o gabarito e correção 
+ de dados para desempate
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270328-0@estudos-jacutinga
+DTSTAMP:20261224T000000Z
+DTSTART:20270328T090000
+DTEND:20270328T091500
+SUMMARY:Concurso Jacutinga. Faltam 2 dias (30/03): Respostas aos recursos
+ \, gabarito final e resultado preliminar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltam 2 dias (30/03): Respostas aos recursos\, gabarito fina
+ l e resultado preliminar
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270329-0@estudos-jacutinga
+DTSTAMP:20261224T000000Z
+DTSTART:20270329T090000
+DTEND:20270329T091500
+SUMMARY:Concurso Jacutinga. Faltam 2 dias (31/03): começa: Recurso sobre
+  o resultado preliminar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltam 2 dias (31/03): começa: Recurso sobre o resultado pre
+ liminar
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270330-0@estudos-jacutinga
+DTSTAMP:20261224T000000Z
+DTSTART:20270330T090000
+DTEND:20270330T091500
+SUMMARY:Concurso Jacutinga. Hoje: Respostas aos recursos\, gabarito final
+  e resultado preliminar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoje: Respostas aos recursos\, gabarito final e resultado pre
+ liminar
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270331-0@estudos-jacutinga
+DTSTAMP:20261224T000000Z
+DTSTART:20270331T090000
+DTEND:20270331T091500
+SUMMARY:Concurso Jacutinga. Hoje: começa: Recurso sobre o resultado prel
+ iminar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoje: começa: Recurso sobre o resultado preliminar
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270331-1@estudos-jacutinga
+DTSTAMP:20261224T000000Z
+DTSTART:20270331T090000
+DTEND:20270331T091500
+SUMMARY:Concurso Jacutinga. Faltam 2 dias para o último dia (02/04): Rec
+ urso sobre o resultado preliminar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltam 2 dias para o último dia (02/04): Recurso sobre o res
+ ultado preliminar
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270402-0@estudos-jacutinga
+DTSTAMP:20261224T000000Z
+DTSTART:20270402T090000
+DTEND:20270402T091500
+SUMMARY:Concurso Jacutinga. Hoje é o último dia: Recurso sobre o result
+ ado preliminar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoje é o último dia: Recurso sobre o resultado preliminar
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270406-0@estudos-jacutinga
+DTSTAMP:20261224T000000Z
+DTSTART:20270406T090000
+DTEND:20270406T091500
+SUMMARY:Concurso Jacutinga. Faltam 2 dias (08/04): Resultado final e homo
+ logação do concurso
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Faltam 2 dias (08/04): Resultado final e homologação do con
+ curso
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270408-0@estudos-jacutinga
+DTSTAMP:20261224T000000Z
+DTSTART:20270408T090000
+DTEND:20270408T091500
+SUMMARY:Concurso Jacutinga. Hoje: Resultado final e homologação do conc
+ urso
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoje: Resultado final e homologação do concurso
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
